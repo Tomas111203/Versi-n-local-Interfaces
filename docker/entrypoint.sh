@@ -48,6 +48,22 @@ if [ "$DB_EXISTS" != "1" ]; then
     su -s /bin/bash postgres -c "createdb -O \"${POSTGRES_USER}\" \"${POSTGRES_DB}\""
 fi
 
+echo "[entrypoint] Verificando tablas de la base de datos..."
+python -c "from app.database import Base, engine; import app.models; Base.metadata.create_all(bind=engine)"
+
+SEED_FILE="${SEED_FILE:-/app/docker/seed.sql}"
+if [ -f "$SEED_FILE" ]; then
+    ROW_COUNT="$(su -s /bin/bash postgres -c "psql -tAc \"SELECT COUNT(*) FROM equipos\" --dbname \"${POSTGRES_DB}\"" | tr -d '[:space:]')"
+    if [ "$ROW_COUNT" = "0" ]; then
+        echo "[entrypoint] Tabla 'equipos' vacía. Ejecutando datos de prueba desde $SEED_FILE..."
+        tr -d '\r' < "$SEED_FILE" | su -s /bin/bash postgres -c "psql -v ON_ERROR_STOP=1 --username \"${POSTGRES_USER}\" --dbname \"${POSTGRES_DB}\""
+        NEW_COUNT="$(su -s /bin/bash postgres -c "psql -tAc \"SELECT COUNT(*) FROM equipos\" --dbname \"${POSTGRES_DB}\"" | tr -d '[:space:]')"
+        echo "[entrypoint] Seed completado ($NEW_COUNT registros en 'equipos')."
+    else
+        echo "[entrypoint] La tabla 'equipos' ya tiene $ROW_COUNT registros; se omite $SEED_FILE."
+    fi
+fi
+
 cleanup() {
     echo "[entrypoint] Deteniendo servicios..."
     if [ -n "${NGINX_PID:-}" ]; then kill -TERM "$NGINX_PID" 2>/dev/null || true; fi

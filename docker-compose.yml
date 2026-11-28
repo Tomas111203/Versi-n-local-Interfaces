@@ -16,6 +16,7 @@ services:
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/equipos_lab
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./docker/seed.sql:/app/docker/seed.sql:ro
     restart: unless-stopped
 
 volumes:

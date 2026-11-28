@@ -41,10 +41,11 @@ RUN sed -i "s|https://backend-sonnet-5-5.fly.dev/api/equipos|/api/equipos|g" /va
     && sed -i "s|https://backend-gemini-4-argon.fly.dev|/api/equipos|g" /var/www/argon/js/api.js \
     && ! grep -rn "fly\.dev" /var/www/
 
-# Copiar configuración de Nginx y script de arranque
+# Copiar configuración de Nginx, seed SQL y script de arranque
 COPY docker/nginx.conf /etc/nginx/conf.d/interfaces.conf
+COPY docker/seed.sql /app/docker/seed.sql
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
-RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh /etc/nginx/conf.d/interfaces.conf \
+RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh /etc/nginx/conf.d/interfaces.conf /app/docker/seed.sql \
     && chmod +x /usr/local/bin/entrypoint.sh
 
 # Puertos:
