@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: equipos_lab_all_in_one
+    ports:
+      - "8000:8000" # Backend FastAPI (API / Swagger /docs)
+      - "8001:8001" # Interfaz Claude Sonnet 5.5
+      - "8002:8002" # Interfaz Opus 5.5
+      - "8003:8003" # Interfaz Gemini 4 Argon
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: equipos_lab
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/equipos_lab
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:

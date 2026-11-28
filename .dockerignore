@@ -1,0 +1,15 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+.venv
+venv
+node_modules
+.env
+*.log
+backend-Opus-5.5
+backend-Sonnet-5.5
+-Interfaz-Claude-Sonnet-5.5/Proyecto-Investigacion-Sonnet/backend-gestion-equipo-computo-main
+Interfaz-Opus-5.5/Proyecto-Investigacion-Opus/backend-gestion-equipo-computo-main
+Investigacion-Interfaz-Gemini-4-Argon/Proyecto-Investigacion-Argon/backend-gestion-equipo-computo-main

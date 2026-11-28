@@ -1,0 +1,32 @@
+# Backends redundantes (solo se usa backend-gemini-4-argon para el build)
+/backend-Opus-5.5/
+/backend-Sonnet-5.5/
+/-Interfaz-Claude-Sonnet-5.5/Proyecto-Investigacion-Sonnet/backend-gestion-equipo-computo-main/
+/Interfaz-Opus-5.5/Proyecto-Investigacion-Opus/backend-gestion-equipo-computo-main/
+/Investigacion-Interfaz-Gemini-4-Argon/Proyecto-Investigacion-Argon/backend-gestion-equipo-computo-main/
+
+# Archivos no necesarios del backend único (incluye docker-compose.yml con credenciales de Neon)
+/backend-gemini-4-argon/docker-compose.yml
+/backend-gemini-4-argon/Dockerfile
+/backend-gemini-4-argon/.dockerignore
+/backend-gemini-4-argon/.gitignore
+/backend-gemini-4-argon/fly.toml
+/backend-gemini-4-argon/openapi.json
+/backend-gemini-4-argon/README.md
+
+# Configuraciones de despliegue externo no necesarias para Docker local
+**/wrangler.toml
+
+# Python / entornos / caché
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+.env.*
+
+# Sistema operativo y logs
+.DS_Store
+Thumbs.db
+*.log
